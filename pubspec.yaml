@@ -1,0 +1,38 @@
+name: gaia_voz
+description: Assistente de voz offline "Hey Gaia" para Home Assistant (Android, Windows, Linux).
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # Reconhecimento de voz offline (Android, Windows, Linux)
+  # Cópia local em packages/ (o original no pub.dev não compila no Android
+  # com o Gradle atual: falta namespace).
+  vosk_flutter:
+    path: packages/vosk_flutter
+  # Captura de microfone em PCM 16 bits / 16 kHz em todas as plataformas
+  record: ^7.2.0
+  http: ^1.2.0
+  shared_preferences: ^2.2.3
+  # Mantém a tela ligada (útil para tablet barato fixado na parede)
+  wakelock_plus: ^1.2.5
+  flutter_overlay_window: ^1.0.2
+  flutter_foreground_task: ^11.0.3
+  window_manager: ^0.7.0
+  tray_manager: ^0.9.0
+  flutter_tts: ^4.2.5
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/models/
+    - assets/icon/
